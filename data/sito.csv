@@ -3,7 +3,7 @@ nome,Dimensione Verde,
 sottotitolo,"Garden Center · Torre Faro, Messina",
 stagione_titolo,Natale in garden,Cambiare a ogni stagione
 stagione_parola,Natale,Parola del titolo in corsivo colorato (deve comparire nel titolo)
-stagione_colore,#b3122f,Colore della parola: rosso Natale. Es. primavera #c2447a · estate #d08a00 · autunno #b5531c
+stagione_colore,#b3122f,Colore della parola e dei pulsanti: rosso Natale. Es. primavera #c2447a · estate #d08a00 · autunno #b5531c
 stagione_testo,"Stelle di Natale, ciclamini, orchidee, alberelli e composizioni: venite a scoprirli in serra.",Cambiare a ogni stagione
 stagione_foto_1,assets/img/ig/stella-di-natale.jpg,Quattro foto verticali nitide
 stagione_foto_2,assets/img/ig/composizione-orchidee.jpg,

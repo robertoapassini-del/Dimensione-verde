@@ -3,6 +3,7 @@
   --verde-scuro: #173d27;
   --verde-tenue: #f1f4ef;
   --magenta: #c21f63;
+  --stagione: #b3122f; /* sovrascritto da sito.csv → stagione_colore */
   --rosa-tenue: #f8eeec;
   --testo: #161a17;
   --muted: #646a66;
@@ -46,8 +47,8 @@ h3 { font-size: 1.15rem; }
 .menu-toggle { display: none; border: 1px solid var(--riga); background: #fff; font: inherit; font-size: .9rem; padding: .35rem .8rem; cursor: pointer; }
 
 /* Pulsanti */
-.btn { display: inline-block; background: var(--magenta); color: #fff; border: 0; padding: .85rem 1.4rem; font: 500 .95rem var(--font); text-decoration: none; cursor: pointer; border-radius: 3px; }
-.btn:hover { background: #a3184f; }
+.btn { display: inline-block; background: var(--stagione); color: #fff; border: 0; padding: .85rem 1.4rem; font: 500 .95rem var(--font); text-decoration: none; cursor: pointer; border-radius: 3px; }
+.btn:hover { filter: brightness(.88); }
 .btn-block { width: 100%; }
 .actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.6rem; }
 .actions .btn { background: var(--verde); }
@@ -57,7 +58,7 @@ h3 { font-size: 1.15rem; }
 .season { background: #fff; }
 .season-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 3rem; align-items: end; padding: 2.8rem 0 2.2rem; }
 .season-head h1 { margin: 0; font-size: clamp(3rem, 7vw, 5.6rem); line-height: .95; color: var(--verde-scuro); letter-spacing: -.035em; }
-.season-head .accent { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.12em; letter-spacing: -.01em; color: #b3122f; }
+.season-head .accent { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.12em; letter-spacing: -.01em; color: var(--stagione); }
 .season-head p { margin: 0; font-size: 1.1rem; color: var(--muted); max-width: 40ch; }
 .season-cta { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.4rem !important; }
 .season-photos { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: minmax(0, 1fr); gap: 4px; height: min(52vh, 520px); min-height: 300px; overflow: hidden; }
@@ -75,7 +76,7 @@ h3 { font-size: 1.15rem; }
 .grid-3 .card img { aspect-ratio: 3/2; }
 .card h3 { margin: 0 0 .2rem; font-size: 1rem; font-weight: 500; letter-spacing: 0; }
 .card p { margin: 0; font-size: .9rem; color: var(--muted); }
-.card .when { color: var(--magenta); font-weight: 500; font-size: .85rem; margin-bottom: .2rem; }
+.card .when { color: var(--stagione); font-weight: 500; font-size: .85rem; margin-bottom: .2rem; }
 
 /* Composizioni */
 .comp { background: var(--rosa-tenue); padding: 4.5rem 0; margin-top: 4.5rem; }
@@ -102,7 +103,7 @@ h3 { font-size: 1.15rem; }
 
 /* Visita */
 .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; padding-bottom: 4.5rem; }
-.period { margin: 0 0 .6rem; color: var(--magenta); font-weight: 500; }
+.period { margin: 0 0 .6rem; color: var(--stagione); font-weight: 500; }
 .period:empty { display: none; }
 .rows { width: 100%; border-collapse: collapse; margin-bottom: 1.6rem; border-top: 1px solid var(--riga); }
 .rows td { padding: .55rem 0; border-bottom: 1px solid var(--riga); }

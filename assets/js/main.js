@@ -51,6 +51,7 @@ function inRange(dal, al) {
 
 /* ---------- Parola di stagione nel titolo (corsivo colorato) ---------- */
 function accentTitle(word, color) {
+  if (/^#[0-9a-f]{3,8}$/i.test(color || "")) document.documentElement.style.setProperty("--stagione", color);
   const h1 = $(".season-head h1");
   if (!word || !h1) return;
   const t = h1.textContent, i = t.toLowerCase().indexOf(word.toLowerCase());
@@ -58,7 +59,6 @@ function accentTitle(word, color) {
   const span = document.createElement("span");
   span.className = "accent";
   span.textContent = t.slice(i, i + word.length);
-  if (/^#[0-9a-f]{3,8}$/i.test(color || "")) span.style.color = color;
   h1.replaceChildren(t.slice(0, i), span, t.slice(i + word.length));
 }
 
