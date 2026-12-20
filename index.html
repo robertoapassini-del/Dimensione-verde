@@ -45,7 +45,7 @@
     "sameAs": ["https://www.instagram.com/dimensione_verde/", "https://www.facebook.com/DimensioneVerde/"]
   }
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=16">
+  <link rel="stylesheet" href="assets/css/style.css?v=17">
 </head>
 <body>
 
@@ -191,19 +191,21 @@
         <a class="link" data-href="tel">Chiama il garden</a>
       </p>
     </div>
-    <!-- La mappa di Google si carica solo dopo il clic: prima nessun dato va a Google -->
-    <div class="map">
-      <div class="map-placeholder">
-        <p>La mappa è fornita da Google Maps. Caricandola, Google riceve alcuni dati di navigazione.</p>
-        <button type="button" class="btn" id="map-load">Mostra la mappa</button>
-        <a class="link" data-href="maps" target="_blank" rel="noopener">Apri in Google Maps</a>
-      </div>
-    </div>
+    <!-- Mappa statica ospitata sul sito (dati © OpenStreetMap): sempre visibile, nessun servizio esterno.
+         Cliccandola si aprono le indicazioni su Google Maps. -->
+    <a class="map" data-href="maps" target="_blank" rel="noopener" aria-label="Apri le indicazioni per Dimensione Verde su Google Maps">
+      <img src="assets/img/mappa.jpg" srcset="assets/img/mappa-600.jpg 600w, assets/img/mappa.jpg 1200w" sizes="(max-width: 760px) 100vw, 50vw"
+           alt="Mappa: Dimensione Verde sulla SS 113 a Torre Faro, Messina, accanto alla laguna di Capo Peloro" loading="lazy" decoding="async">
+      <span class="map-cta">Apri le indicazioni in Google Maps →</span>
+    </a>
   </section>
 
   <section class="about">
     <div class="wrap about-grid">
-      <h2>Chi siamo</h2>
+      <div>
+        <p class="kicker">Chi siamo</p>
+        <h2 data-k="chi_siamo_titolo">Chi siamo</h2>
+      </div>
       <p class="about-text" data-k="chi_siamo"></p>
     </div>
   </section>
@@ -236,7 +238,7 @@
   <div class="wrap ft-legal">Dimensione Verde S.r.l. · P.IVA 02120410838 · Cod. regionale ME/19/1042 · <a href="privacy.html">Privacy</a></div>
 </footer>
 
-<script src="config.js?v=16"></script>
-<script src="assets/js/main.js?v=16"></script>
+<script src="config.js?v=17"></script>
+<script src="assets/js/main.js?v=17"></script>
 </body>
 </html>

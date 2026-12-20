@@ -38,7 +38,7 @@ e incollare i link in `config.js`.
 - **Stagione a scadenza:** in `sito.csv` le righe `stagione_dal` e `stagione_al` dicono quando mostrare la stagione.
   Fuori da quelle date il sito usa da solo `neutro_titolo`, `neutro_testo` e `neutro_foto_*`.
 - **Foto:** per ogni `nome.jpg` (900 px) c'è `nome-600.jpg` per i telefoni. Se manca, il sito usa quella grande.
-- **Privacy:** nessun cookie, caratteri in `assets/fonts`, mappa Google caricata solo al clic, informativa in `privacy.html` (bozza da approvare).
+- **Privacy:** nessun cookie, caratteri in `assets/fonts`, mappa statica in `assets/img/mappa.jpg` (dati OpenStreetMap) che apre Google Maps al clic, informativa in `privacy.html` (bozza da approvare).
 - **Anteprima link e Google:** meta Open Graph con `assets/img/anteprima.jpg` e dati strutturati `GardenStore` in `index.html`.
   Se cambia l'indirizzo del sito (per esempio il dominio dimensioneverde.eu), vanno aggiornati gli URL lì.
 

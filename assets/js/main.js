@@ -194,15 +194,6 @@ form.addEventListener("submit", (e) => {
   window.open(url, "_blank");
 });
 
-/* ---------- Mappa: Google viene contattato solo dopo il clic ---------- */
-$("#map-load").addEventListener("click", () => {
-  const f = document.createElement("iframe");
-  f.title = "Mappa Dimensione Verde";
-  f.referrerPolicy = "no-referrer-when-downgrade";
-  f.src = "https://maps.google.com/maps?q=" + encodeURIComponent(SITO.maps_luogo || "Dimensione Verde Torre Faro Messina") + "&z=14&output=embed";
-  $(".map").replaceChildren(f);
-});
-
 /* ---------- Menu mobile ---------- */
 $(".menu-toggle").addEventListener("click", (e) => {
   const open = $(".main-nav").classList.toggle("open");

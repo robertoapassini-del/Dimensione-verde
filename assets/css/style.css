@@ -112,9 +112,10 @@ h3 { font-size: 1.15rem; }
 .rows tr.today td { color: var(--testo); font-weight: 600; }
 .rows a { color: var(--verde); }
 .map { aspect-ratio: 1; background: var(--panna); }
-.map iframe { border: 0; width: 100%; height: 100%; }
-.map-placeholder { height: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem; padding: 2.5rem; }
-.map-placeholder p { margin: 0; color: var(--muted); max-width: 34ch; }
+.map { display: block; position: relative; text-decoration: none; overflow: hidden; }
+.map img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.map:hover img { transform: scale(1.02); }
+.map-cta { position: absolute; left: 1rem; bottom: 1rem; background: #fff; color: var(--verde-scuro); font-weight: 500; font-size: .9rem; padding: .55rem .9rem; border-radius: 3px; box-shadow: 0 2px 10px rgba(0, 0, 0, .12); }
 .ft-legal a { color: #dbe6de; }
 
 /* Chi siamo */
@@ -159,3 +160,6 @@ h3 { font-size: 1.15rem; }
   .comp { padding: 4rem 0; margin-top: 4rem; }
   .footer-grid { grid-template-columns: 1fr; }
 }
+
+.kicker { margin: 0 0 .5rem; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--verde); font-weight: 500; }
+.about h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); color: var(--verde-scuro); }
