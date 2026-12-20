@@ -1,13 +1,16 @@
+/* Caratteri ospitati sul sito (nessuna richiesta a Google). Licenza SIL Open Font License. */
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/work-sans-latin.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 600; font-display: swap; src: url("../fonts/cormorant-garamond-600-italic-latin.woff2") format("woff2"); }
+
+/* Palette ridotta: bianco e panna come neutri, verde per il marchio, un solo colore di stagione */
 :root {
   --verde: #1f6b3f;
   --verde-scuro: #173d27;
-  --verde-tenue: #f1f4ef;
-  --magenta: #c21f63;
+  --panna: #f6f4ee;
   --stagione: #b3122f; /* sovrascritto da sito.csv → stagione_colore */
-  --rosa-tenue: #f8eeec;
   --testo: #161a17;
-  --muted: #646a66;
-  --riga: #dcdfdb;
+  --muted: #5f6661;
+  --riga: #e2e2dc;
   --font: "Work Sans", system-ui, -apple-system, sans-serif;
 }
 
@@ -17,21 +20,20 @@ body { margin: 0; font-family: var(--font); color: var(--testo); background: #ff
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 [hidden] { display: none !important; }
-h1, h2, h3 { font-weight: 500; line-height: 1.1; margin: 0 0 .6em; letter-spacing: -.02em; }
+h1, h2, h3, h4 { font-weight: 500; line-height: 1.1; margin: 0 0 .6em; letter-spacing: -.02em; }
 h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
-h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
 h3 { font-size: 1.15rem; }
 .wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
-.lead { font-size: 1.1rem; color: var(--muted); max-width: 46ch; margin: 0 0 2rem; }
+.lead { font-size: 1.1rem; color: var(--muted); max-width: 46ch; margin: 0 0 1.8rem; }
 .note { font-size: .82rem; color: var(--muted); margin: .8rem 0 0; }
 .link { color: var(--verde); font-weight: 500; text-underline-offset: 3px; }
-.link.light { color: #fff; }
 
 /* Topbar */
 .topbar { background: var(--verde-scuro); color: #e6efe8; font-size: .85rem; }
-.topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: .4rem 1.5rem; padding: .5rem 0; flex-wrap: wrap; }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: .4rem 1.5rem; padding: .5rem 0; }
 .status { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: #5fd58b; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #5fd58b; flex: none; }
 .dot.closed { background: #a9a9a9; }
 
 /* Header */
@@ -46,63 +48,62 @@ h3 { font-size: 1.15rem; }
 .main-nav a:hover { color: var(--verde); text-decoration: underline; text-underline-offset: 4px; }
 .menu-toggle { display: none; border: 1px solid var(--riga); background: #fff; font: inherit; font-size: .9rem; padding: .35rem .8rem; cursor: pointer; }
 
-/* Pulsanti */
-.btn { display: inline-block; background: var(--stagione); color: #fff; border: 0; padding: .85rem 1.4rem; font: 500 .95rem var(--font); text-decoration: none; cursor: pointer; border-radius: 3px; }
+/* Pulsanti: un solo colore, quello di stagione */
+.btn { display: inline-block; background: var(--stagione); color: #fff; border: 0; padding: .85rem 1.5rem; font: 500 .95rem var(--font); text-decoration: none; cursor: pointer; border-radius: 3px; }
 .btn:hover { filter: brightness(.88); }
-.btn-block { width: 100%; }
 .actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.6rem; }
-.actions .btn { background: var(--verde); }
-.actions .btn:hover { background: var(--verde-scuro); }
 
 /* Apertura: titolo grande su bianco, sotto quattro foto verticali */
-.season { background: #fff; }
 .season-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 3rem; align-items: end; padding: 2.8rem 0 2.2rem; }
-.season-head h1 { margin: 0; font-size: clamp(3rem, 7vw, 5.6rem); line-height: .95; color: var(--verde-scuro); letter-spacing: -.035em; }
+.season-head h1 { margin: 0; font-size: clamp(3rem, 7vw, 5.6rem); font-weight: 400; line-height: .95; color: var(--verde-scuro); letter-spacing: -.035em; }
+.season-head h1.long { font-size: clamp(2.3rem, 4.4vw, 3.7rem); line-height: 1.02; }
 .season-head .accent { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.12em; letter-spacing: -.01em; color: var(--stagione); }
 .season-head p { margin: 0; font-size: 1.1rem; color: var(--muted); max-width: 40ch; }
 .season-cta { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.4rem !important; }
-.season-photos { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: minmax(0, 1fr); gap: 4px; height: min(52vh, 520px); min-height: 300px; overflow: hidden; }
-.season-photos img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.season-photos { display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); grid-template-rows: minmax(0, 1fr); gap: 4px; height: min(52vh, 520px); min-height: 300px; overflow: hidden; }
+.season-photos img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 62%; }
 
-/* Sezioni */
-.section { padding: 4.5rem 0 0; }
-.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 1.6rem; border-bottom: 1px solid var(--testo); padding-bottom: .9rem; }
+/* Sezioni: titoli con spazio, senza righe */
+.section { padding: 5.5rem 0 0; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
 .section-head h2 { margin: 0; }
 
 /* Griglie */
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem 1rem; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.2rem; }
-.card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; background: var(--verde-tenue); margin-bottom: .7rem; }
+.card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; background: var(--panna); margin-bottom: .75rem; }
 .grid-3 .card img { aspect-ratio: 3/2; }
-.card h3 { margin: 0 0 .2rem; font-size: 1rem; font-weight: 500; letter-spacing: 0; }
+.card h3 { margin: 0 0 .2rem; font-size: 1.02rem; font-weight: 500; letter-spacing: 0; }
 .card p { margin: 0; font-size: .9rem; color: var(--muted); }
 .card .when { color: var(--stagione); font-weight: 500; font-size: .85rem; margin-bottom: .2rem; }
 
-/* Composizioni */
-.comp { background: var(--rosa-tenue); padding: 4.5rem 0; margin-top: 4.5rem; }
-.comp-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3.5rem; align-items: start; }
-.comp-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-.comp-photos figure { margin: 0; }
-.comp-photos img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
-.comp-photos figcaption { font-size: .8rem; color: var(--muted); margin-top: .35rem; line-height: 1.3; }
-.order { background: #fff; padding: 1.8rem; border-radius: 4px; }
-.order h3 { margin-bottom: 1.2rem; }
+/* Composizioni: una foto grande e il modulo */
+.comp { background: var(--panna); padding: 5.5rem 0; margin-top: 5.5rem; }
+.comp-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 4rem; align-items: start; }
+.comp-photo { margin: 0; position: sticky; top: 96px; }
+.comp-photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.comp-photo figcaption { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
 .order label { display: block; font-size: .88rem; color: var(--muted); margin-bottom: 1rem; }
-.order select, .order input, .order textarea { display: block; width: 100%; margin-top: .35rem; font: 400 1rem var(--font); color: var(--testo); padding: .65rem .7rem; border: 1px solid var(--riga); border-radius: 3px; background: #fff; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.order select, .order input, .order textarea { display: block; width: 100%; margin-top: .35rem; font: 400 1rem var(--font); color: var(--testo); padding: .65rem .7rem; border: 1px solid #d3d3cc; border-radius: 3px; background: #fff; }
 .order select:focus, .order input:focus, .order textarea:focus { outline: 2px solid var(--verde); outline-offset: -1px; border-color: transparent; }
 .err { display: none; color: #b3261e; font-size: .8rem; margin-top: .3rem; }
 .err.show { display: block; }
 
-/* Instagram */
-#instagram .section-head { margin-bottom: 1.2rem; }
-.insta-strip { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 28px) / 8); gap: 4px; overflow-x: auto; scrollbar-width: none; }
-.insta-strip::-webkit-scrollbar { display: none; }
-.insta-item { position: relative; aspect-ratio: 3/4; overflow: hidden; }
+/* Instagram: quattro foto */
+.insta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.insta-item { position: relative; aspect-ratio: 1; overflow: hidden; }
 .insta-item img { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s; }
 .insta-item:hover img { opacity: .85; }
 
 /* Visita */
-.visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; padding-bottom: 4.5rem; }
+.visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; padding-bottom: 5.5rem; }
+.reviews { display: flex; gap: 2.5rem; flex-wrap: wrap; margin: .4rem 0 2rem; }
+.reviews a { text-decoration: none; display: flex; flex-direction: column; }
+.reviews strong { font-size: 1.9rem; font-weight: 500; line-height: 1.1; color: var(--verde-scuro); }
+.reviews a > span { font-size: .88rem; color: var(--muted); }
+.reviews strong span { font: inherit; color: inherit; }
+.reviews a:hover span { text-decoration: underline; }
 .period { margin: 0 0 .6rem; color: var(--stagione); font-weight: 500; }
 .period:empty { display: none; }
 .rows { width: 100%; border-collapse: collapse; margin-bottom: 1.6rem; border-top: 1px solid var(--riga); }
@@ -110,26 +111,39 @@ h3 { font-size: 1.15rem; }
 .rows td:first-child { color: var(--muted); width: 120px; }
 .rows tr.today td { color: var(--testo); font-weight: 600; }
 .rows a { color: var(--verde); }
-.map { aspect-ratio: 1; background: var(--verde-tenue); }
+.map { aspect-ratio: 1; background: var(--panna); }
 .map iframe { border: 0; width: 100%; height: 100%; }
+.map-placeholder { height: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem; padding: 2.5rem; }
+.map-placeholder p { margin: 0; color: var(--muted); max-width: 34ch; }
+.ft-legal a { color: #dbe6de; }
 
 /* Chi siamo */
-.about { background: var(--verde-tenue); padding: 4rem 0; }
+.about { background: var(--panna); padding: 4.5rem 0; }
 .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
 .about-text { font-size: 1.2rem; line-height: 1.55; margin: 0; max-width: 50ch; }
 
 /* Footer */
-.site-footer { border-top: 1px solid var(--riga); padding: 1.5rem 0; font-size: .85rem; color: var(--muted); }
-.footer-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.social { display: flex; gap: 1.2rem; }
+.site-footer { background: var(--verde-scuro); color: #dbe6de; font-size: .92rem; padding: 3.5rem 0 1.5rem; }
+.site-footer a { color: #fff; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; }
+.footer-grid h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #9fbfa9; font-weight: 500; margin-bottom: .8rem; }
+.footer-grid p { margin: 0 0 .6rem; }
+.ft-brand { display: flex; flex-direction: column; gap: .3rem; }
+.ft-brand img { background: #fff; border-radius: 50%; margin-bottom: .5rem; }
+.ft-brand strong { color: #fff; font-size: 1.1rem; font-weight: 600; }
+.ft-legal { border-top: 1px solid rgba(255, 255, 255, .15); margin-top: 2.5rem; padding-top: 1.2rem; font-size: .8rem; color: #9fbfa9; }
 
 /* Responsive */
 @media (max-width: 960px) {
   .grid-4 { grid-template-columns: repeat(3, 1fr); }
-  .comp-grid { grid-template-columns: 1fr; }
-  .insta-strip { grid-auto-columns: 24%; }
+  .comp-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .comp-photo { position: static; }
+  .comp-photo img { aspect-ratio: 4/3; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
+  #avviso { display: none; }
+  .topbar-inner { justify-content: flex-start; }
   .menu-toggle { display: block; }
   .main-nav { position: absolute; top: 70px; left: 0; right: 0; background: #fff; flex-direction: column; gap: 0; padding: 0 1.25rem; border-bottom: 1px solid var(--riga); display: none; }
   .main-nav.open { display: flex; }
@@ -138,9 +152,10 @@ h3 { font-size: 1.15rem; }
   .season-photos { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); height: 92vw; }
   .grid-4 { grid-template-columns: 1fr 1fr; gap: 1.6rem .8rem; }
   .grid-3 { grid-template-columns: 1fr; }
-  .comp-photos { grid-template-columns: 1fr 1fr; }
-  .visit-grid, .about-grid { grid-template-columns: 1fr; }
-  .insta-strip { grid-auto-columns: 42%; }
-  .section { padding-top: 3.2rem; }
-  .order { padding: 1.3rem; }
+  .row-2 { grid-template-columns: 1fr; }
+  .visit-grid, .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .insta-grid { grid-template-columns: 1fr 1fr; }
+  .section { padding-top: 4rem; }
+  .comp { padding: 4rem 0; margin-top: 4rem; }
+  .footer-grid { grid-template-columns: 1fr; }
 }

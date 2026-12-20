@@ -21,17 +21,26 @@ Tutti i testi variabili stanno nella cartella `data/`, uno per file CSV:
 
 | File | Cosa contiene |
 |---|---|
-| `sito.csv` | Titolo, parola in corsivo e colore, testo e 4 foto della stagione, testo composizioni, Chi siamo, contatti, WhatsApp, social |
+| `sito.csv` | Titolo, parola in corsivo e colore, testo e 4 foto della stagione, testo composizioni, Chi siamo, contatti, WhatsApp, social, voti Google e Facebook |
 | `orari.csv` | Orario normale più i periodi speciali (date dal/al gg/mm). Il sito calcola da solo "Aperto ora" |
 | `avvisi.csv` | Avviso nella barra in alto, mostrato solo tra le date dal/al |
-| `vetrina.csv` | "Questo mese in garden": nome, foto, nota |
-| `composizioni.csv` | Foto d'esempio accanto al modulo di richiesta |
+| `vetrina.csv` | "Questo mese in garden": nome, foto, nota, data di fine (`al`) dopo la quale la riga sparisce |
+| `composizioni.csv` | La prima riga è la foto grande accanto al modulo di richiesta |
 | `eventi.csv` | Eventi in garden. Vuoto = sezione e voce di menu nascoste |
 | `consigli.csv` | Consigli di stagione. Vuoto = sezione e voce di menu nascoste |
-| `instagram.csv` | Post mostrati nella striscia Instagram (codice del post, foto, data) |
+| `instagram.csv` | I primi 4 post sono mostrati nella sezione Instagram (codice del post, foto, data) |
 
 Per passarli a un Foglio Google basta importare ogni CSV come scheda, poi "Pubblica sul web" in formato CSV
 e incollare i link in `config.js`.
+
+## Stagione, privacy e anteprima
+
+- **Stagione a scadenza:** in `sito.csv` le righe `stagione_dal` e `stagione_al` dicono quando mostrare la stagione.
+  Fuori da quelle date il sito usa da solo `neutro_titolo`, `neutro_testo` e `neutro_foto_*`.
+- **Foto:** per ogni `nome.jpg` (900 px) c'è `nome-600.jpg` per i telefoni. Se manca, il sito usa quella grande.
+- **Privacy:** nessun cookie, caratteri in `assets/fonts`, mappa Google caricata solo al clic, informativa in `privacy.html` (bozza da approvare).
+- **Anteprima link e Google:** meta Open Graph con `assets/img/anteprima.jpg` e dati strutturati `GardenStore` in `index.html`.
+  Se cambia l'indirizzo del sito (per esempio il dominio dimensioneverde.eu), vanno aggiornati gli URL lì.
 
 ## Richiesta composizione
 

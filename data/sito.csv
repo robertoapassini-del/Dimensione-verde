@@ -9,6 +9,12 @@ stagione_foto_1,assets/img/ig/stella-di-natale.jpg,Quattro foto verticali nitide
 stagione_foto_2,assets/img/ig/composizione-orchidee.jpg,
 stagione_foto_3,assets/img/ig/alberelli-decorati.jpg,
 stagione_foto_4,assets/img/ig/orchidea-serra.jpg,
+stagione_dal,28/11/2026,Da quando mostrare la stagione (gg/mm/aaaa)
+stagione_al,06/01/2027,"Fino a quando: dopo questa data il sito torna da solo all'apertura neutra qui sotto"
+neutro_titolo,Lo spazio dedicato agli appassionati di piante e fiori,Apertura usata quando nessuna stagione è attiva
+neutro_testo,Arrediamo di verde la vostra casa e il giardino.,
+neutro_foto_1,assets/img/ig/orchidea-serra.jpg,Foto senza riferimenti a feste
+neutro_foto_2,assets/img/ig/cymbidium-cesta.jpg,
 vetrina_titolo,Questo mese in garden,
 composizioni_testo,"Composizioni, ceste e piante confezionate per le feste e ogni ricorrenza. Diteci occasione e data: vi ricontattiamo per definire insieme la composizione.",
 chi_siamo,"Desideriamo mettere a frutto la nostra lunga esperienza e offrirvi una dimensione fertile e rigogliosa di spunti dove coltivare e condividere la vostra e nostra passione. Vogliamo guidarvi alla scoperta del meraviglioso universo del giardinaggio, raccontarvi la bellezza dei fiori e dei loro significati, svelarvi i segreti per la cura e la crescita delle piante.",Dal vecchio sito
@@ -18,3 +24,8 @@ email,info@dimensioneverde.eu,
 whatsapp,,Numero con prefisso senza + (es. 393331234567). Vuoto = richieste via email
 instagram,dimensione_verde,
 facebook,DimensioneVerde,
+maps_luogo,Dimensione Verde Torre Faro Messina,Ricerca usata per indicazioni e recensioni Google
+google_voto,"4,3",Da Google Maps al 20/12/2026: aggiornare ogni tanto
+google_recensioni,121,
+facebook_consigliato,100%,Da Facebook al 20/12/2026
+facebook_recensioni,25,

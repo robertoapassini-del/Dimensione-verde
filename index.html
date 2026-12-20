@@ -6,14 +6,50 @@
   <title>Dimensione Verde · Garden Center a Torre Faro, Messina</title>
   <meta name="description" content="Dimensione Verde, garden center a Torre Faro (Messina): lo spazio dedicato agli appassionati di piante e fiori.">
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <link rel="canonical" href="https://robertoapassini-del.github.io/Dimensione-verde/">
+  <!-- Anteprima quando il link viene condiviso (WhatsApp, Facebook, ...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Dimensione Verde">
+  <meta property="og:title" content="Dimensione Verde · Garden Center a Torre Faro, Messina">
+  <meta property="og:description" content="Lo spazio dedicato agli appassionati di piante e fiori. Orari, novità del mese e composizioni su ordinazione.">
+  <meta property="og:url" content="https://robertoapassini-del.github.io/Dimensione-verde/">
+  <meta property="og:image" content="https://robertoapassini-del.github.io/Dimensione-verde/assets/img/anteprima.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Dati per Google: attività locale -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GardenStore",
+    "name": "Dimensione Verde",
+    "url": "https://robertoapassini-del.github.io/Dimensione-verde/",
+    "image": "https://robertoapassini-del.github.io/Dimensione-verde/assets/img/anteprima.jpg",
+    "logo": "https://robertoapassini-del.github.io/Dimensione-verde/assets/img/logo.svg",
+    "telephone": "+39 090 322 3022",
+    "email": "info@dimensioneverde.eu",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "SS 113 km 11,400",
+      "addressLocality": "Torre Faro, Messina",
+      "postalCode": "98164",
+      "addressRegion": "ME",
+      "addressCountry": "IT"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:30", "closes": "13:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "15:00", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:30", "closes": "13:00" }
+    ],
+    "sameAs": ["https://www.instagram.com/dimensione_verde/", "https://www.facebook.com/DimensioneVerde/"]
+  }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css?v=16">
 </head>
 <body>
 
-<!-- Barra avvisi + stato apertura (data/avvisi.csv, data/orari.csv) -->
+<!-- Barra avvisi + stato apertura (data/avvisi.csv, data/orari.csv). Su mobile resta solo lo stato. -->
 <div class="topbar">
   <div class="wrap topbar-inner">
     <span id="avviso"></span>
@@ -28,7 +64,7 @@
       <span><strong data-k="nome">Dimensione Verde</strong><small data-k="sottotitolo"></small></span>
     </a>
     <nav class="main-nav">
-      <a href="#vetrina">In garden</a>
+      <a href="#vetrina">Questo mese</a>
       <a href="#composizioni">Composizioni</a>
       <a href="#eventi" data-section="eventi">Eventi</a>
       <a href="#consigli" data-section="consigli">Consigli</a>
@@ -47,8 +83,8 @@
       <div>
         <p data-k="stagione_testo"></p>
         <p class="season-cta">
-          <a href="#composizioni" class="btn">Ordina una composizione</a>
-          <a href="#visita" class="link">Orari e come arrivare</a>
+          <a class="btn" data-href="maps" target="_blank" rel="noopener">Come arrivare</a>
+          <a href="#composizioni" class="link">Ordina una composizione</a>
         </p>
       </div>
     </div>
@@ -65,48 +101,55 @@
     <div class="grid-4" id="vetrina-grid"></div>
   </section>
 
+  <!-- Composizioni: una foto grande (prima riga di data/composizioni.csv) e il modulo -->
   <section id="composizioni" class="section comp">
     <div class="wrap comp-grid">
+      <figure class="comp-photo">
+        <img id="comp-img" alt="">
+        <figcaption id="comp-cap"></figcaption>
+      </figure>
       <div>
         <h2>Composizioni e regali su ordinazione</h2>
         <p class="lead" data-k="composizioni_testo"></p>
-        <div class="comp-photos" id="comp-photos"></div>
+        <form class="order" id="order" novalidate>
+          <div class="row-2">
+            <label>Cosa desideri
+              <select name="tipo">
+                <option>Composizione</option>
+                <option>Cesta</option>
+                <option>Pianta confezionata regalo</option>
+                <option>Altro</option>
+              </select>
+            </label>
+            <label>Occasione
+              <select name="occasione">
+                <option>Natale</option>
+                <option>Compleanno</option>
+                <option>Anniversario</option>
+                <option>San Valentino</option>
+                <option>Festa della mamma</option>
+                <option>Pasqua</option>
+                <option>Altro</option>
+              </select>
+            </label>
+          </div>
+          <div class="row-2">
+            <label>Per quando
+              <input type="date" name="data" required>
+              <span class="err" data-err="data">Indica la data.</span>
+            </label>
+            <label>Il tuo nome
+              <input type="text" name="nome" autocomplete="name" required>
+              <span class="err" data-err="nome">Scrivi il tuo nome.</span>
+            </label>
+          </div>
+          <label>Note (colori, budget, foto di riferimento…)
+            <textarea name="note" rows="3"></textarea>
+          </label>
+          <button class="btn" type="submit" id="order-btn">Invia la richiesta</button>
+          <p class="note">Ritiro in garden. Ti ricontattiamo per confermare composizione e prezzo.</p>
+        </form>
       </div>
-      <form class="order" id="order" novalidate>
-        <h3>Richiedi una composizione</h3>
-        <label>Cosa desideri
-          <select name="tipo">
-            <option>Composizione</option>
-            <option>Cesta</option>
-            <option>Pianta confezionata regalo</option>
-            <option>Altro</option>
-          </select>
-        </label>
-        <label>Occasione
-          <select name="occasione">
-            <option>Natale</option>
-            <option>Compleanno</option>
-            <option>Anniversario</option>
-            <option>San Valentino</option>
-            <option>Festa della mamma</option>
-            <option>Pasqua</option>
-            <option>Altro</option>
-          </select>
-        </label>
-        <label>Per quando
-          <input type="date" name="data" required>
-          <span class="err" data-err="data">Indica la data.</span>
-        </label>
-        <label>Il tuo nome
-          <input type="text" name="nome" autocomplete="name" required>
-          <span class="err" data-err="nome">Scrivi il tuo nome.</span>
-        </label>
-        <label>Note (colori, budget, foto di riferimento…)
-          <textarea name="note" rows="3"></textarea>
-        </label>
-        <button class="btn btn-block" type="submit" id="order-btn">Invia la richiesta</button>
-        <p class="note">Ritiro in garden. Ti ricontattiamo per confermare composizione e prezzo.</p>
-      </form>
     </div>
   </section>
 
@@ -120,17 +163,22 @@
     <div class="grid-3" id="consigli-grid"></div>
   </section>
 
-  <section id="instagram" class="section">
-    <div class="wrap section-head">
+  <section id="instagram" class="section wrap">
+    <div class="section-head">
       <h2>Dal nostro Instagram</h2>
       <a class="link" id="ig-link" href="https://www.instagram.com/dimensione_verde/" target="_blank" rel="noopener">@dimensione_verde</a>
     </div>
-    <div class="insta-strip" id="instagram-feed"></div>
+    <div class="insta-grid" id="instagram-feed"></div>
   </section>
 
   <section id="visita" class="section wrap visit-grid">
     <div>
       <h2>Orari e contatti</h2>
+      <!-- Recensioni: numeri da data/sito.csv, con link alle pagine vere -->
+      <div class="reviews">
+        <a data-href="google-reviews" target="_blank" rel="noopener"><strong><span data-k="google_voto">4,3</span> ★</strong><span>su Google · <span data-k="google_recensioni">121</span> recensioni</span></a>
+        <a data-href="facebook-reviews" target="_blank" rel="noopener"><strong data-k="facebook_consigliato">100%</strong><span>lo consiglia su Facebook · <span data-k="facebook_recensioni">25</span> recensioni</span></a>
+      </div>
       <p class="period" id="periodo"></p>
       <table class="rows" id="orari"></table>
       <table class="rows">
@@ -139,13 +187,17 @@
         <tr><td>Email</td><td><a data-href="mailto" data-k="email"></a></td></tr>
       </table>
       <p class="actions">
-        <a class="btn" href="https://maps.google.com/?q=Dimensione+Verde+Torre+Faro+Messina" target="_blank" rel="noopener">Indicazioni stradali</a>
+        <a class="btn" data-href="maps" target="_blank" rel="noopener">Indicazioni stradali</a>
         <a class="link" data-href="tel">Chiama il garden</a>
       </p>
     </div>
+    <!-- La mappa di Google si carica solo dopo il clic: prima nessun dato va a Google -->
     <div class="map">
-      <iframe title="Mappa Dimensione Verde" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://maps.google.com/maps?q=Dimensione%20Verde%20Torre%20Faro%20Messina&z=14&output=embed"></iframe>
+      <div class="map-placeholder">
+        <p>La mappa è fornita da Google Maps. Caricandola, Google riceve alcuni dati di navigazione.</p>
+        <button type="button" class="btn" id="map-load">Mostra la mappa</button>
+        <a class="link" data-href="maps" target="_blank" rel="noopener">Apri in Google Maps</a>
+      </div>
     </div>
   </section>
 
@@ -159,16 +211,32 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap footer-inner">
-    <span>Dimensione Verde S.r.l. · P.IVA 02120410838 · Cod. regionale ME/19/1042</span>
-    <span class="social">
-      <a id="ft-ig" href="https://www.instagram.com/dimensione_verde/" target="_blank" rel="noopener">Instagram</a>
-      <a id="ft-fb" href="https://www.facebook.com/DimensioneVerde/" target="_blank" rel="noopener">Facebook</a>
-    </span>
+  <div class="wrap footer-grid">
+    <div class="ft-brand">
+      <img src="assets/img/logo.svg" alt="" width="48" height="48">
+      <strong data-k="nome">Dimensione Verde</strong>
+      <span data-k="sottotitolo"></span>
+    </div>
+    <div>
+      <h4>Dove siamo</h4>
+      <p data-k="indirizzo"></p>
+      <p><a data-href="tel" data-k="telefono"></a><br><a data-href="mailto" data-k="email"></a></p>
+    </div>
+    <div>
+      <h4>Oggi</h4>
+      <p id="ft-oggi"></p>
+      <p><a href="#visita">Tutti gli orari</a></p>
+    </div>
+    <div>
+      <h4>Seguici</h4>
+      <p><a id="ft-ig" href="https://www.instagram.com/dimensione_verde/" target="_blank" rel="noopener">Instagram</a><br>
+         <a id="ft-fb" href="https://www.facebook.com/DimensioneVerde/" target="_blank" rel="noopener">Facebook</a></p>
+    </div>
   </div>
+  <div class="wrap ft-legal">Dimensione Verde S.r.l. · P.IVA 02120410838 · Cod. regionale ME/19/1042 · <a href="privacy.html">Privacy</a></div>
 </footer>
 
-<script src="config.js?v=12"></script>
-<script src="assets/js/main.js?v=12"></script>
+<script src="config.js?v=16"></script>
+<script src="assets/js/main.js?v=16"></script>
 </body>
 </html>
