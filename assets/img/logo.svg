@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Dimensione Verde">
+  <circle cx="60" cy="60" r="56" fill="#fff" stroke="#2e9e5b" stroke-width="6"/>
+  <circle cx="60" cy="60" r="49" fill="none" stroke="#bfe3c8" stroke-width="1.5"/>
+  <!-- D: foglia a mezzaluna -->
+  <path d="M30 36 h10 c16 0 24 11 24 24 s-8 24 -24 24 h-10 z" fill="#8fcf9c"/>
+  <path d="M30 36 h10 c16 0 24 11 24 24 s-8 24 -24 24 h-10 z" fill="none" stroke="#2e9e5b" stroke-width="0" />
+  <path d="M38 44 v32" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+  <!-- V: due foglie -->
+  <path d="M60 84 C58 66 60 50 70 40 C74 56 70 72 60 84 z" fill="#2e9e5b"/>
+  <path d="M62 84 C70 70 80 60 94 56 C90 72 78 82 62 84 z" fill="#4fb873"/>
+  <!-- bocciolo -->
+  <circle cx="84" cy="38" r="6" fill="#d6246e"/>
+</svg>

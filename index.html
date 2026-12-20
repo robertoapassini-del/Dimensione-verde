@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dimensione Verde · Garden Center a Torre Faro, Messina</title>
+  <meta name="description" content="Dimensione Verde, garden center a Torre Faro (Messina): lo spazio dedicato agli appassionati di piante e fiori.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=11">
+</head>
+<body>
+
+<!-- Barra avvisi + stato apertura (data/avvisi.csv, data/orari.csv) -->
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span id="avviso"></span>
+    <span class="status"><span class="dot"></span><span id="open-status"></span></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="brand">
+      <img src="assets/img/logo.svg" alt="" width="44" height="44">
+      <span><strong data-k="nome">Dimensione Verde</strong><small data-k="sottotitolo"></small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="#vetrina">In garden</a>
+      <a href="#composizioni">Composizioni</a>
+      <a href="#eventi" data-section="eventi">Eventi</a>
+      <a href="#consigli" data-section="consigli">Consigli</a>
+      <a href="#visita">Orari e contatti</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Apertura: titolo grande su bianco, sotto una striscia di quattro foto (data/sito.csv) -->
+  <section class="season">
+    <div class="wrap season-head">
+      <h1 data-k="stagione_titolo"></h1>
+      <div>
+        <p data-k="stagione_testo"></p>
+        <p class="season-cta">
+          <a href="#composizioni" class="btn">Ordina una composizione</a>
+          <a href="#visita" class="link">Orari e come arrivare</a>
+        </p>
+      </div>
+    </div>
+    <div class="season-photos">
+      <img id="sf1" alt=""><img id="sf2" alt=""><img id="sf3" alt=""><img id="sf4" alt="">
+    </div>
+  </section>
+
+  <section id="vetrina" class="section wrap">
+    <div class="section-head">
+      <h2 data-k="vetrina_titolo">Questo mese in garden</h2>
+      <a class="link" href="#visita">Vieni a trovarci</a>
+    </div>
+    <div class="grid-4" id="vetrina-grid"></div>
+  </section>
+
+  <section id="composizioni" class="section comp">
+    <div class="wrap comp-grid">
+      <div>
+        <h2>Composizioni e regali su ordinazione</h2>
+        <p class="lead" data-k="composizioni_testo"></p>
+        <div class="comp-photos" id="comp-photos"></div>
+      </div>
+      <form class="order" id="order" novalidate>
+        <h3>Richiedi una composizione</h3>
+        <label>Cosa desideri
+          <select name="tipo">
+            <option>Composizione</option>
+            <option>Cesta</option>
+            <option>Pianta confezionata regalo</option>
+            <option>Altro</option>
+          </select>
+        </label>
+        <label>Occasione
+          <select name="occasione">
+            <option>Natale</option>
+            <option>Compleanno</option>
+            <option>Anniversario</option>
+            <option>San Valentino</option>
+            <option>Festa della mamma</option>
+            <option>Pasqua</option>
+            <option>Altro</option>
+          </select>
+        </label>
+        <label>Per quando
+          <input type="date" name="data" required>
+          <span class="err" data-err="data">Indica la data.</span>
+        </label>
+        <label>Il tuo nome
+          <input type="text" name="nome" autocomplete="name" required>
+          <span class="err" data-err="nome">Scrivi il tuo nome.</span>
+        </label>
+        <label>Note (colori, budget, foto di riferimento…)
+          <textarea name="note" rows="3"></textarea>
+        </label>
+        <button class="btn btn-block" type="submit" id="order-btn">Invia la richiesta</button>
+        <p class="note">Ritiro in garden. Ti ricontattiamo per confermare composizione e prezzo.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="eventi" class="section wrap" data-section="eventi" hidden>
+    <div class="section-head"><h2>Eventi in garden</h2></div>
+    <div class="grid-3" id="eventi-grid"></div>
+  </section>
+
+  <section id="consigli" class="section wrap" data-section="consigli" hidden>
+    <div class="section-head"><h2>Consigli di stagione</h2></div>
+    <div class="grid-3" id="consigli-grid"></div>
+  </section>
+
+  <section id="instagram" class="section">
+    <div class="wrap section-head">
+      <h2>Dal nostro Instagram</h2>
+      <a class="link" id="ig-link" href="https://www.instagram.com/dimensione_verde/" target="_blank" rel="noopener">@dimensione_verde</a>
+    </div>
+    <div class="insta-strip" id="instagram-feed"></div>
+  </section>
+
+  <section id="visita" class="section wrap visit-grid">
+    <div>
+      <h2>Orari e contatti</h2>
+      <p class="period" id="periodo"></p>
+      <table class="rows" id="orari"></table>
+      <table class="rows">
+        <tr><td>Indirizzo</td><td data-k="indirizzo"></td></tr>
+        <tr><td>Telefono</td><td><a data-href="tel" data-k="telefono"></a></td></tr>
+        <tr><td>Email</td><td><a data-href="mailto" data-k="email"></a></td></tr>
+      </table>
+      <p class="actions">
+        <a class="btn" href="https://maps.google.com/?q=Dimensione+Verde+Torre+Faro+Messina" target="_blank" rel="noopener">Indicazioni stradali</a>
+        <a class="link" data-href="tel">Chiama il garden</a>
+      </p>
+    </div>
+    <div class="map">
+      <iframe title="Mappa Dimensione Verde" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Dimensione%20Verde%20Torre%20Faro%20Messina&z=14&output=embed"></iframe>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap about-grid">
+      <h2>Chi siamo</h2>
+      <p class="about-text" data-k="chi_siamo"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Dimensione Verde S.r.l. · P.IVA 02120410838 · Cod. regionale ME/19/1042</span>
+    <span class="social">
+      <a id="ft-ig" href="https://www.instagram.com/dimensione_verde/" target="_blank" rel="noopener">Instagram</a>
+      <a id="ft-fb" href="https://www.facebook.com/DimensioneVerde/" target="_blank" rel="noopener">Facebook</a>
+    </span>
+  </div>
+</footer>
+
+<script src="config.js?v=11"></script>
+<script src="assets/js/main.js?v=11"></script>
+</body>
+</html>

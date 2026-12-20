@@ -1,0 +1,20 @@
+chiave,valore,note
+nome,Dimensione Verde,
+sottotitolo,"Garden Center · Torre Faro, Messina",
+stagione_titolo,Natale in garden,Cambiare a ogni stagione
+stagione_parola,Natale,Parola del titolo in corsivo colorato (deve comparire nel titolo)
+stagione_colore,#b3122f,Colore della parola: rosso Natale. Es. primavera #c2447a · estate #d08a00 · autunno #b5531c
+stagione_testo,"Stelle di Natale, ciclamini, orchidee, alberelli e composizioni: venite a scoprirli in serra.",Cambiare a ogni stagione
+stagione_foto_1,assets/img/ig/stella-di-natale.jpg,Quattro foto verticali nitide
+stagione_foto_2,assets/img/ig/composizione-orchidee.jpg,
+stagione_foto_3,assets/img/ig/alberelli-decorati.jpg,
+stagione_foto_4,assets/img/ig/orchidea-serra.jpg,
+vetrina_titolo,Questo mese in garden,
+composizioni_testo,"Composizioni, ceste e piante confezionate per le feste e ogni ricorrenza. Diteci occasione e data: vi ricontattiamo per definire insieme la composizione.",
+chi_siamo,"Desideriamo mettere a frutto la nostra lunga esperienza e offrirvi una dimensione fertile e rigogliosa di spunti dove coltivare e condividere la vostra e nostra passione. Vogliamo guidarvi alla scoperta del meraviglioso universo del giardinaggio, raccontarvi la bellezza dei fiori e dei loro significati, svelarvi i segreti per la cura e la crescita delle piante.",Dal vecchio sito
+indirizzo,"SS 113 km 11,400 · Torre Faro, Messina",
+telefono,090 322 3022,
+email,info@dimensioneverde.eu,
+whatsapp,,Numero con prefisso senza + (es. 393331234567). Vuoto = richieste via email
+instagram,dimensione_verde,
+facebook,DimensioneVerde,
